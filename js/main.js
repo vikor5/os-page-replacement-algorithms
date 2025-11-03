@@ -28,6 +28,9 @@ document.addEventListener('DOMContentLoaded', () => {
     const stepBackwardBtn = document.getElementById('step-backward-btn');
     const playPauseBtn = document.getElementById('play-pause-btn');
     const stepForwardBtn = document.getElementById('step-forward-btn');
+
+    const exportPngBtn = document.getElementById('export-png-btn');
+    const exportTraceBtn = document.getElementById('export-trace-btn');
     
     const statStep = document.getElementById('stat-step');
     // ... (rest of the stats) ...
@@ -163,6 +166,75 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     /**
+     * A helper function to trigger a file download in the browser.
+     * @param {string} filename - The desired name of the file.
+     * @param {string} href - The data URL or object URL for the file content.
+     */
+    function downloadFile(filename, href) {
+        const link = document.createElement('a');
+        link.href = href;
+        link.download = filename;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+    }
+
+    /**
+     * Exports a .txt file of the entire execution trace.
+     */
+    function exportExecutionTrace() {
+        if (!sim) return;
+
+        // Get the final stats from the last state
+        const lastState = sim.states[sim.states.length - 1];
+        const totalRequests = lastState.pageFaults + lastState.pageHits;
+        const hitRatio = (totalRequests === 0) ? 0 : (lastState.pageHits / totalRequests) * 100;
+
+        // Build the trace header
+        let traceContent = "--- Page Replacement Execution Trace ---\n\n";
+        traceContent += `Algorithm: ${algorithmSelect.value.toUpperCase()}\n`;
+        traceContent += `Page String: ${pageStringInput.value}\n`;
+        traceContent += `Frame Count: ${frameCountInput.value}\n\n`;
+        traceContent += "--- Summary --- \n";
+        traceContent += `Total Page Faults: ${lastState.pageFaults}\n`;
+        traceContent += `Total Page Hits:   ${lastState.pageHits}\n`;
+        traceContent += `Hit Ratio:         ${hitRatio.toFixed(1)}%\n\n`;
+        traceContent += "--- Step-by-Step Log --- \n";
+
+        // Add each step's message
+        // We skip state[0] as it's the "ready" message
+        for (let i = 1; i < sim.states.length; i++) {
+            const state = sim.states[i];
+            const page = sim.pageReferences[i - 1];
+            traceContent += `Step ${i} (Page ${page}): ${state.message}\n`;
+        }
+
+        // Create a Blob and download
+        const blob = new Blob([traceContent], { type: 'text/plain' });
+        const url = URL.createObjectURL(blob);
+        downloadFile('execution-trace.txt', url);
+        URL.revokeObjectURL(url); // Clean up the object URL
+    }
+
+    /**
+     * Exports a .png screenshot of the visualization area using html2canvas.
+     */
+    function exportScreenshot() {
+        // We capture the whole right panel, including stats and visualization
+        const captureArea = document.querySelector('.right-panel');
+        
+        // Use html2canvas
+        html2canvas(captureArea).then(canvas => {
+            // Convert canvas to a data URL and trigger download
+            const dataUrl = canvas.toDataURL('image/png');
+            downloadFile('simulation-snapshot.png', dataUrl);
+        }).catch(err => {
+            console.error("Error capturing screenshot:", err);
+            alert("Sorry, could not capture screenshot.");
+        });
+    }
+
+    /**
     * Starts the animation interval.
     */
     function startAnimation() {
@@ -224,6 +296,9 @@ document.addEventListener('DOMContentLoaded', () => {
         stepBackwardBtn.disabled = !enabled;
         playPauseBtn.disabled = !enabled;
         stepForwardBtn.disabled = !enabled;
+        
+        exportPngBtn.disabled = !enabled;
+        exportTraceBtn.disabled = !enabled;
 
         // On enable, immediately set backward to disabled (since we're at step 0)
         if (enabled) {
@@ -252,4 +327,7 @@ document.addEventListener('DOMContentLoaded', () => {
             animationTimer = setInterval(stepForward, animationSpeed);
         }
     });
+
+    exportPngBtn.addEventListener('click', exportScreenshot);
+    exportTraceBtn.addEventListener('click', exportExecutionTrace);
 });

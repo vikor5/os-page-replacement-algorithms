@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Page Replacement Algorithms Visualizer</title>
     <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 </head>
 <body>
     <h1>Page Replacement Algorithms (FIFO, LRU, Optimal)</h1>
@@ -46,6 +47,10 @@
                     <button id="step-forward-btn" disabled>Step Forward &gt;&gt;</button>
                   </div>
                   <button id="reset-btn" disabled>Reset</button>
+                </div>
+                <div class.="button-group" style="margin-top: 15px;">
+                    <button id="export-png-btn" disabled>Export PNG</button>
+                    <button id="export-trace-btn" disabled>Export Trace (.txt)</button>
                 </div>
             </div>
         </div>

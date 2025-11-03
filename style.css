@@ -105,6 +105,20 @@ button:disabled { background-color: #c0c0c0; cursor: not-allowed; }
 }
 .button-group button { flex-grow: 1; }
 
+#export-png-btn {
+    background-color: #17a2b8; /* A teal/info color */
+}
+#export-png-btn:hover {
+    background-color: #138496;
+}
+
+#export-trace-btn {
+    background-color: #6c757d; /* A gray/secondary color */
+}
+#export-trace-btn:hover {
+    background-color: #5a6268;
+}
+
 /* Statistics and Status */
 #status-message p {
     margin: 0;
