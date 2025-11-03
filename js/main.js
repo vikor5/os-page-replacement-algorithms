@@ -17,6 +17,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const pageStringInput = document.getElementById('page-string');
     const frameCountInput = document.getElementById('frame-count');
     const speedSlider = document.getElementById('animation-speed');
+    const speedValueDisplay = document.getElementById('speed-value-display');
     
     // --- ADD THE NEW SELECT ELEMENT ---
     const algorithmSelect = document.getElementById('algorithm-select');
@@ -223,6 +224,9 @@ document.addEventListener('DOMContentLoaded', () => {
     
     speedSlider.addEventListener('input', (e) => {
         animationSpeed = parseInt(e.target.value, 10);
+        
+        speedValueDisplay.textContent = e.target.value;
+
         // If already playing, clear and restart the interval with the new speed
         if (isPlaying) {
             clearInterval(animationTimer);
