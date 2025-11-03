@@ -7,7 +7,7 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <h1>FIFO Page Replacement Algorithm</h1>
+    <h1>Page Replacement Algorithms (FIFO, LRU, Optimal)</h1>
 
     <div class="main-container">
         
@@ -26,7 +26,15 @@
                     <label for="animation-speed">Animation Speed (ms):</label>
                     <input type="range" id="animation-speed" min="100" max="2000" value="750">
                 </div>
-                <button id="start-btn">Start Simulation</button>
+                <div class="input-group">
+                  <label for="algorithm-select">Algorithm:</label>
+                  <select id="algorithm-select">
+                      <option value="fifo" selected>FIFO (First-In, First-Out)</option>
+                      <option value="lru">LRU (Least Recently Used)</option>
+                      <option value="opt">Optimal (OPT)</option>
+                  </select>
+                </div>
+                <button id="start-btn">Initialize Simulation</button>
             </div>
     
             <div class="controls-box">

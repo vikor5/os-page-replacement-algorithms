@@ -1,13 +1,13 @@
 /**
  * js/main.js
  * * This is the main controller script.
- * It connects the UI (HTML) to the FIFOSimulator (logic) and DOMVisualizer (drawing).
- * It handles all user input and event listeners.
+ * It connects the UI (HTML) to the Simulator (logic) and DOMVisualizer (drawing).
  */
 
-// Import the modules
+// --- Import all three simulator modules ---
 import { FIFOSimulator } from './fifo.js';
-// *** CHANGED: Import DOMVisualizer instead of Visualizer ***
+import { LRUSimulator } from './lru.js';
+import { OptimalSimulator } from './optimal.js';
 import { DOMVisualizer } from './visualizer.js'; 
 
 // Wait for the DOM to be fully loaded
@@ -18,23 +18,26 @@ document.addEventListener('DOMContentLoaded', () => {
     const frameCountInput = document.getElementById('frame-count');
     const speedSlider = document.getElementById('animation-speed');
     
+    // --- ADD THE NEW SELECT ELEMENT ---
+    const algorithmSelect = document.getElementById('algorithm-select');
+    
     const startBtn = document.getElementById('start-btn');
     const resetBtn = document.getElementById('reset-btn');
+    // ... (rest of the buttons) ...
     const stepBackwardBtn = document.getElementById('step-backward-btn');
     const playPauseBtn = document.getElementById('play-pause-btn');
     const stepForwardBtn = document.getElementById('step-forward-btn');
     
     const statStep = document.getElementById('stat-step');
+    // ... (rest of the stats) ...
     const statFaults = document.getElementById('stat-faults');
     const statHits = document.getElementById('stat-hits');
     const statRatio = document.getElementById('stat-ratio');
     const messageText = document.getElementById('message-text');
 
     // --- 2. Initialize State ---
-    let sim = null; // The simulator instance
-    
-    // *** CHANGED: Instantiate DOMVisualizer with the new ID ***
-    const viz = new DOMVisualizer('simulation-area'); // The visualizer instance
+    let sim = null; // The simulator instance (will be one of the three)
+    const viz = new DOMVisualizer('simulation-area'); 
     
     let isPlaying = false;
     let animationTimer = null;
@@ -45,29 +48,50 @@ document.addEventListener('DOMContentLoaded', () => {
     /**
      * Starts a new simulation.
      * Reads inputs, creates a new simulator, and draws the initial state.
+     * --- THIS FUNCTION IS MODIFIED ---
      */
     function startSimulation() {
         // Stop any ongoing animation
         stopAnimation();
 
-        // Create new simulation
+        // Get all input values
         const pageString = pageStringInput.value;
         const frameCount = parseInt(frameCountInput.value, 10);
+        const selectedAlgo = algorithmSelect.value; // Get the chosen algorithm
         
         if (!pageString || frameCount <= 0) {
             alert("Please enter a valid page string and frame count.");
             return;
         }
 
-        sim = new FIFOSimulator(pageString, frameCount);
-        
-        // Draw the very first state (initial)
+        // --- USE A SWITCH TO CREATE THE CORRECT SIMULATOR ---
+        switch (selectedAlgo) {
+            case 'fifo':
+                sim = new FIFOSimulator(pageString, frameCount);
+                break;
+            case 'lru':
+                sim = new LRUSimulator(pageString, frameCount);
+                break;
+            case 'opt':
+                sim = new OptimalSimulator(pageString, frameCount);
+                break;
+            default:
+                console.error("Invalid algorithm selected");
+                return;
+        }
+        // --- END OF MODIFICATION ---
+
+        // The rest of the function is the same
         const initialState = sim.reset();
         updateUI(initialState);
         
         // Enable controls
         setControlsEnabled(true);
     }
+
+    // --- (All other functions - stepForward, stepBackward, resetSimulation, etc. ---
+    // --- are COMPLETELY UNCHANGED. They work with any simulator ---
+    // --- that has the .stepForward(), .reset(), etc. methods. ---
 
     /**
      * Performs a single "step forward" action.
