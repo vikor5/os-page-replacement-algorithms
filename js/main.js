@@ -38,7 +38,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // --- 2. Initialize State ---
     let sim = null; // The simulator instance (will be one of the three)
-    const viz = new DOMVisualizer('simulation-area'); 
+    const viz = new DOMVisualizer('simulation-area', jumpToState);
     
     let isPlaying = false;
     let animationTimer = null;
@@ -133,6 +133,25 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     /**
+     * Jumps the simulation to a specific state.
+     * This function is passed as a callback to the visualizer.
+     * @param {number} stateIndex - The index of the state to jump to.
+     */
+    function jumpToState(stateIndex) {
+        if (!sim) return; // Do nothing if simulation isn't started
+        console.log("jump to state called");
+        // 1. Stop the animation if it is playing
+        stopAnimation();
+        // 2. Check if the index is valid
+        if (stateIndex >= 0 && stateIndex < sim.states.length) {
+            // 3. Set the simulator's current step
+            sim.currentStep = stateIndex;
+            // 4. Update the UI to reflect the new state
+            updateUI(sim.getCurrentState());
+        }
+    }
+
+    /**
      * Toggles the play/pause state of the animation.
      */
     function togglePlayPause() {
@@ -224,7 +243,7 @@ document.addEventListener('DOMContentLoaded', () => {
     
     speedSlider.addEventListener('input', (e) => {
         animationSpeed = parseInt(e.target.value, 10);
-        
+
         speedValueDisplay.textContent = e.target.value;
 
         // If already playing, clear and restart the interval with the new speed

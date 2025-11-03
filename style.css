@@ -153,12 +153,22 @@ button:disabled { background-color: #c0c0c0; cursor: not-allowed; }
     font-weight: bold;
     font-size: 1.1em;
     background: #f8f9fa;
+    border: 3px solid transparent;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.page-box:hover {
+    background: #e9ecef; /* Light gray hover */
 }
 
 .page-box.active {
     border: 3px solid #007bff;
     background: #e7f3ff;
-    color: #0056b3;
+}
+
+.page-box.active:hover {
+    background: #e7f3ff;
 }
 
 /* Frame Styling */

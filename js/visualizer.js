@@ -9,12 +9,14 @@ export class DOMVisualizer {
     /**
      * Initializes the visualizer and gets the main container element.
      * @param {string} areaId - The ID of the HTML element to draw in.
+     * @param {function} onStateJumpCallback - Function to call when a page box is clicked.
      */
-    constructor(areaId) {
+    constructor(areaId, onStateJumpCallback) {
         this.area = document.getElementById(areaId);
         if (!this.area) {
             throw new Error(`Simulation area with ID "${areaId}" not found.`);
         }
+        this.onStateJump = onStateJumpCallback;
     }
 
     /**
@@ -55,7 +57,15 @@ export class DOMVisualizer {
                 pageBox.classList.add('active');
             }
 
-            pageBox.onclick = () => {console.log("hello")};
+            // Add a click listener to jump to the corresponding state.
+            // The page at index `i` corresponds to `state[i + 1]`
+            // (since state[0] is the initial empty state).
+            pageBox.addEventListener('click', () => {
+                console.log("hello");
+                if (this.onStateJump) {
+                    this.onStateJump(i + 1); // Pass the state index
+                }
+            });
             
             container.appendChild(pageBox);
         }

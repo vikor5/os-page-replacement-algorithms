@@ -128,4 +128,14 @@ export class LRUSimulator {
         this.currentStep = 0;
         return this.states[0];
     }
+
+    /**
+     * @returns {object} The current state without changing steps.
+     */
+    getCurrentState() {
+        if (this.currentStep === -1) {
+            return this.reset();
+        }
+        return this.states[this.currentStep];
+    }
 }
