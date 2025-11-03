@@ -29,6 +29,9 @@ The tool is built entirely with client-side HTML, CSS, and JavaScript (ES6+), us
     * Total Page Hits
     * Page Hit Ratio (%)
 * **Status Messages:** A clear, human-readable message describes the algorithm's current action (e.g., "LRU Page 0 replaced by Page 4 in frame 1 (Fault).").
+* **Export Functionality:**
+    * **Export PNG:** Save a screenshot of the current visualization and statistics panel.
+    * **Export Trace (.txt):** Download a text file containing a summary and step-by-step log of the entire simulation.
 
 ## Code Architecture
 
