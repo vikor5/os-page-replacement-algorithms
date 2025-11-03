@@ -1,0 +1,217 @@
+/* General body and font styling */
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background-color: #f4f7f6;
+    color: #333;
+    margin: 0;
+    padding: 20px;
+}
+
+h1 {
+    text-align: center;
+    color: #005a9c;
+    margin-top: 0;
+}
+
+/* === Main Layout === */
+.main-container {
+    display: flex;
+    flex-wrap: wrap; /* Allows panels to stack on small screens */
+    gap: 20px;
+}
+
+.left-panel {
+    flex: 1; /* Takes 1 part of the space */
+    min-width: 320px; /* Ensures controls are not too squished */
+    display: flex;
+    flex-direction: column;
+    gap: 20px; /* Space between control boxes */
+}
+
+.right-panel {
+    flex: 2.5; /* Takes 2.5 parts of the space */
+    min-width: 400px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.controls-box {
+    background: #ffffff;
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.controls-box h3 {
+    margin-top: 0;
+    border-bottom: 2px solid #eee;
+    padding-bottom: 10px;
+    color: #005a9c;
+}
+
+/* Input styling */
+.input-group {
+    margin-bottom: 15px;
+}
+
+.input-group label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 600;
+}
+
+.input-group input[type="text"],
+.input-group input[type="number"] {
+    width: 100%;
+    padding: 8px;
+    box-sizing: border-box; /* Ensures padding doesn't affect width */
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+/* Button styling */
+button {
+    background-color: #007bff;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+    transition: background-color 0.2s;
+}
+button:hover { background-color: #0056b3; }
+button:disabled { background-color: #c0c0c0; cursor: not-allowed; }
+#start-btn { width: 100%; background-color: #28a745; }
+#start-btn:hover { background-color: #218838; }
+
+.button-group {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+.button-group .upper {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px
+}
+.button-group button { flex-grow: 1; }
+
+/* Statistics and Status */
+#status-message p {
+    margin: 0;
+    font-style: italic;
+    color: #555;
+    font-size: 1.1em;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    max-width: 300px;
+    gap: 10px;
+}
+.stats-grid span:nth-child(odd) { font-weight: 600; }
+.stats-grid span:nth-child(even) {
+    text-align: right;
+    font-family: "Courier New", Courier, monospace;
+    font-weight: bold;
+    font-size: 1.1em;
+}
+
+/* === DOM Animation Area === */
+#simulation-area {
+    min-height: 200px;
+}
+
+/* Page String Styling */
+.page-string-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 25px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #eee;
+}
+
+.page-box {
+    width: 40px;
+    height: 40px;
+    line-height: 40px;
+    text-align: center;
+    border: 1px solid #aaa;
+    border-radius: 4px;
+    font-family: "Courier New", Courier, monospace;
+    font-weight: bold;
+    font-size: 1.1em;
+    background: #f8f9fa;
+}
+
+.page-box.active {
+    border: 3px solid #007bff;
+    background: #e7f3ff;
+    color: #0056b3;
+}
+
+/* Frame Styling */
+.frames-container {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.frame-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    height: 50px;
+}
+
+.frame-label {
+    font-weight: 600;
+    text-align: right;
+    width: 80px;
+    color: #555;
+}
+
+.frame-box {
+    width: 80px;
+    height: 50px;
+    line-height: 50px;
+    text-align: center;
+    font-family: "Courier New", Courier, monospace;
+    font-weight: bold;
+    font-size: 1.2em;
+    border-radius: 4px;
+    border: 2px solid transparent;
+    transition: all 0.3s ease;
+    color: #333;
+}
+
+/* Color Coding */
+.frame-box.empty {
+    background: #f0f0f0;
+    border-color: #ddd;
+    color: #999;
+}
+
+.frame-box.default-fill {
+    background: #fff;
+    border-color: #aaa;
+}
+
+.frame-box.hit {
+    background: #d4edda; /* Light green */
+    border-color: #28a745;
+    color: #155724; /* Dark green */
+}
+
+.frame-box.fault {
+    background: #f8d7da; /* Light red */
+    border-color: #dc3545;
+    color: #721c24; /* Dark red */
+}

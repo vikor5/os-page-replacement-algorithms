@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FIFO Page Replacement Visualizer (DOM)</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1>FIFO Page Replacement Algorithm</h1>
+
+    <div class="main-container">
+        
+        <div class="panel left-panel">
+            <div class="controls-box">
+                <h3>Configuration</h3>
+                <div class="input-group">
+                    <label for="page-string">Page Reference String (comma-separated):</label>
+                    <input type="text" id="page-string" value="7, 0, 1, 2, 0, 3, 0, 4, 2, 3, 0, 3, 2">
+                </div>
+                <div class="input-group">
+                    <label for="frame-count">Number of Memory Frames:</label>
+                    <input type="number" id="frame-count" value="3" min="1" max="10">
+                </div>
+                <div class="input-group">
+                    <label for="animation-speed">Animation Speed (ms):</label>
+                    <input type="range" id="animation-speed" min="100" max="2000" value="750">
+                </div>
+                <button id="start-btn">Start Simulation</button>
+            </div>
+    
+            <div class="controls-box">
+                <h3>Animation Controls</h3>
+                <div class="button-group">
+                  <div class="upper">
+                    <button id="step-backward-btn" disabled>&lt;&lt; Step Back</button>
+                    <button id="play-pause-btn" disabled>Play</button>
+                    <button id="step-forward-btn" disabled>Step Forward &gt;&gt;</button>
+                  </div>
+                  <button id="reset-btn" disabled>Reset</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="panel right-panel">
+            
+            <div class="controls-box">
+                <h3>Visualization</h3>
+                <div id="simulation-area">
+                    </div>
+            </div>
+
+            <div class="controls-box">
+                <h3>Real-time Statistics</h3>
+                <div class="stats-grid">
+                    <span>Current Step:</span>
+                    <span id="stat-step">0 / 0</span>
+                    <span>Page Faults:</span>
+                    <span id="stat-faults">0</span>
+                    <span>Page Hits:</span>
+                    <span id="stat-hits">0</span>
+                    <span>Hit Ratio:</span>
+                    <span id="stat-ratio">0.0%</span>
+                  </div>
+                  <div id="status-message" style="margin-top: 10px;">
+                    <p>Status: <span id="message-text">Enter parameters and press Start.</span></p>
+                  </div>
+            </div>
+
+        </div>
+
+    </div>
+
+    <script type="module" src="js/main.js"></script>
+</body>
+</html>
