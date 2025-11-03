@@ -1,14 +1,18 @@
-# OS Concepts Visualizer: FIFO Page Replacement (DOM Edition)
+# OS Page Replacement Algorithm Visualizer
 
-This is a web-based interactive animation and simulation tool designed to visualize the **First-In, First-Out (FIFO) Page Replacement** algorithm, a core concept in Operating System memory management.
+This is a web-based interactive animation and simulation tool designed to visualize and compare core Operating System page replacement algorithms:
+* **FIFO** (First-In, First-Out)
+* **LRU** (Least Recently Used)
+* **Optimal** (OPT)
 
-This version is built entirely with standard HTML, CSS, and JavaScript (ES6+). It uses **DOM manipulation** (creating and styling `div` elements) to render the animation, offering a more flexible and responsive layout than a fixed canvas.
+The tool is built entirely with client-side HTML, CSS, and JavaScript (ES6+), using **DOM manipulation** to render the animation. It runs locally in any modern browser without requiring a server.
 
 ## Features
 
+* **Algorithm Selection:** Choose between FIFO, LRU, and Optimal algorithms from a dropdown menu.
 * **Interactive Parameters:** Users can define a custom **Page Reference String** and set the **Number of Memory Frames**.
 * **Step-by-Step Control:** Full animation controls including Play/Pause, Step Forward, Step Backward, and Reset.
-* **Configurable Speed:** An animation speed slider allows users to control the playback pace.
+* **Configurable Speed:** An animation speed slider with a real-time value display.
 * **Real-time Visualization:**
     * **2-Column Layout:** Controls are on the left; visualization and stats are on the right.
     * **Page String:** The entire reference string is displayed as boxes. The *currently processed page* is highlighted in **blue**.
@@ -21,15 +25,17 @@ This version is built entirely with standard HTML, CSS, and JavaScript (ES6+). I
     * Total Page Faults
     * Total Page Hits
     * Page Hit Ratio (%)
-* **Status Messages:** A clear, human-readable message describes the algorithm's current action (e.g., "Page 7 replaced by Page 4 in frame 0 (Fault).").
+* **Status Messages:** A clear, human-readable message describes the algorithm's current action (e.g., "LRU Page 0 replaced by Page 4 in frame 1 (Fault).").
 
 ## Code Architecture
 
 The source code is modular, separating logic, UI, and visualization.
 
-* `index.html`: Contains the 2-column UI structure (inputs, buttons, and a container `div` for the animation).
-* `style.css`: Provides all styling for the layout, controls, and the DOM-based frames and pages (including color-coding).
+* `index.html`: Contains the 2-column UI structure, including the algorithm selector.
+* `style.css`: Provides all styling for the layout, controls, and the DOM-based frames.
 * `js/`
-    * `main.js`: The "controller." It handles all user events (button clicks) and connects the logic to the visualizer.
-    * `fifo.js`: The "model." This module contains the `FIFOSimulator` class, which pre-computes every step of the algorithm and stores it in an array of "states." **This file is unchanged from the canvas version.**
-    * `visualizer.js`: The "view." This module contains the `DOMVisualizer` class, which is responsible for creating, styling, and appending HTML elements (`div`s) to the simulation area based on the current state.
+    * `main.js`: The "controller." It handles all user events, reads the selected algorithm, and connects the correct logic to the visualizer.
+    * `visualizer.js`: The "view." This module contains the `DOMVisualizer` class, which is responsible for rendering the animation state as HTML elements.
+    * `fifo.js`: The "model" for the FIFO algorithm.
+    * `lru.js`: The "model" for the LRU algorithm.
+    * `optimal.js`: The "model" for the Optimal algorithm.
