@@ -1,5 +1,7 @@
 # OS Page Replacement Algorithm Visualizer
 
+Hosted on GitHub Pages: https://vikor5.github.io/os-page-replacement-algorithms/
+
 This is a web-based interactive animation and simulation tool designed to visualize and compare core Operating System page replacement algorithms:
 * **FIFO** (First-In, First-Out)
 * **LRU** (Least Recently Used)
@@ -12,6 +14,7 @@ The tool is built entirely with client-side HTML, CSS, and JavaScript (ES6+), us
 * **Algorithm Selection:** Choose between FIFO, LRU, and Optimal algorithms from a dropdown menu.
 * **Interactive Parameters:** Users can define a custom **Page Reference String** and set the **Number of Memory Frames**.
 * **Step-by-Step Control:** Full animation controls including Play/Pause, Step Forward, Step Backward, and Reset.
+* **Click-to-Jump Navigation:** Click any page in the reference string to instantly pause the animation and jump the simulation to that specific step.
 * **Configurable Speed:** An animation speed slider with a real-time value display.
 * **Real-time Visualization:**
     * **2-Column Layout:** Controls are on the left; visualization and stats are on the right.
