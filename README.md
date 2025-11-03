@@ -1,5 +1,7 @@
 # OS Page Replacement Algorithm Visualizer
 
+Hosted on GitHub Pages: https://vikor5.github.io/os-page-replacement-algorithms/
+
 This is a web-based interactive animation and simulation tool designed to visualize and compare core Operating System page replacement algorithms:
 * **FIFO** (First-In, First-Out)
 * **LRU** (Least Recently Used)
